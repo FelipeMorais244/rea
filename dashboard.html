@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Auxilia Escola</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-content">
+                <button class="btn-logout" id="logoutBtn" aria-label="Sair">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+                <h1>RAE</h1>
+                <p id="welcomeMessage">Rede de Apoio Escolar</p>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Navegação por Abas (Horizontal Scrollable Mobile) -->
+            <nav class="tabs-nav">
+                <button class="tab-btn active" data-tab="home">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </button>
+                <button class="tab-btn" data-tab="menu">
+                    <i class="fas fa-utensils"></i>
+                    <span>Cardápio</span>
+                </button>
+                <button class="tab-btn" data-tab="todo">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tarefas</span>
+                </button>
+                <button class="tab-btn" data-tab="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </button>
+            </nav>
+
+            <div class="tab-content">
+                <!-- Seção de Início (Home) -->
+                <section id="home" class="tab-pane active">
+                    <div class="section-header">
+                        <h2>Resumo do Dia</h2>
+                    </div>
+                    <div class="home-grid">
+                        <div class="summary-card" id="todayMenuSummary">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <h3>Cardápio de Hoje</h3>
+                                <p id="todayMealText">Carregando...</p>
+                            </div>
+                        </div>
+                        <div class="summary-card" id="todoSummary">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h3>Suas Tarefas</h3>
+                                <p id="todoCountText">Você tem 0 tarefas pendentes.</p>
+                            </div>
+                        </div>
+                        <div class="summary-card student-field" id="frequencySummary">
+                            <i class="fas fa-chart-bar"></i>
+                            <div>
+                                <h3>Frequência Geral</h3>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" style="width: 95%;"></div>
+                                    </div>
+                                    <span class="progress-label" id="frequencyLabel">95%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-banner">
+                            <i class="fas fa-calendar-alt"></i>
+                            <p>O próximo evento escolar é a <strong>Feira de Ciências</strong> em 15 de Abril.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Seção de Cardápio Semanal -->
+                <section id="menu" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Cardápio da Semana</h2>
+                    </div>
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Cards do cardápio serão gerados via JS para permitir edição -->
+                    </div>
+                    <!-- Botão de Edição (Apenas Professor) -->
+                    <button id="btnEditMenu" class="btn-edit-profile teacher-field" style="display: none; margin-top: 20px;">
+                        <i class="fas fa-utensils"></i> Editar Cardápio
+                    </button>
+                </section>
+
+                <!-- Seção de Lista de Afazeres -->
+                <section id="todo" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Minha Lista de Afazeres</h2>
+                    </div>
+                    <div class="todo-container">
+                        <form id="todoForm" class="todo-form">
+                            <input type="text" id="todoInput" placeholder="Adicionar nova tarefa..." aria-label="Nova tarefa">
+                            <button type="submit" class="btn-add-todo" aria-label="Adicionar">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </form>
+                        <ul id="todoList" class="todo-list">
+                            <!-- Tarefas serão inseridas aqui via JS -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Seção de Perfil -->
+                <section id="profile" class="tab-pane">
+                    <div class="section-header">
+                        <h2>Meu Perfil</h2>
+                    </div>
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h3 id="profileName">Estudante RAE</h3>
+                            <p id="profileEmail">estudante@rae.com.br</p>
+                        </div>
+                        <div class="profile-info-list">
+                            <!-- Campos de Aluno (visíveis por padrão) -->
+                            <div class="info-item student-field">
+                                <span class="info-label">Matrícula:</span>
+                                <span class="info-value" id="profileRegistration"></span>
+                            </div>
+                            <div class="info-item student-field">
+                                <span class="info-label">Escola:</span>
+                                <span class="info-value" id="profileSchool">Escola RAE</span>
+                            </div>
+                            <div class="info-item student-field">
+                                <span class="info-label">Curso:</span>
+                                <span class="info-value" id="profileCourse"></span>
+                            </div>
+                            <div class="info-item student-field">
+                                <span class="info-label">Turma:</span>
+                                <span class="info-value" id="profileClass"></span>
+                            </div>
+
+                            <!-- Campos de Professor (escondidos por padrão) -->
+                            <div class="info-item teacher-field" style="display: none;">
+                                <span class="info-label">ID Funcional:</span>
+                                <span class="info-value" id="teacherId"></span>
+                            </div>
+                            <div class="info-item teacher-field" style="display: none;">
+                                <span class="info-label">Matéria:</span>
+                                <span class="info-value" id="teacherSubject"></span>
+                            </div>
+                            <div class="info-item teacher-field schools-list" style="display: none;">
+                                <span class="info-label">Leciona em:</span>
+                                <div class="info-value" id="teacherSchools"></div>
+                            </div>
+
+                            <div class="info-item">
+                                <span class="info-label">Status:</span>
+                                <span class="info-value status-active">Ativo</span>
+                            </div>
+                        </div>
+                        <button id="openEditProfileBtn" class="btn-edit-profile">
+                            <i class="fas fa-edit"></i> Editar Perfil
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Edição de Perfil -->
+    <div id="editProfileModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Editar Perfil</h2>
+                <button id="closeModalBtn" class="btn-close-modal">&times;</button>
+            </div>
+            <form id="editProfileForm" class="modal-form">
+                <div class="form-group">
+                    <label for="editName">Nome Completo (Bloqueado)</label>
+                    <input type="text" id="editName" placeholder="Seu nome" required disabled>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">E-mail</label>
+                    <input type="email" id="editEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="editClass">Turma (Bloqueada)</label>
+                    <input type="text" id="editClass" placeholder="Sua turma" required disabled>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save-profile">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Edição de Cardápio (Apenas Professor) -->
+    <div id="editMenuModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Editar Cardápio</h2>
+                <button id="closeMenuModalBtn" class="btn-close-modal">&times;</button>
+            </div>
+            <form id="editMenuForm" class="modal-form">
+                <div class="form-group">
+                    <label for="editSeg">Segunda-feira</label>
+                    <input type="text" id="editSeg" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTer">Terça-feira</label>
+                    <input type="text" id="editTer" required>
+                </div>
+                <div class="form-group">
+                    <label for="editQua">Quarta-feira</label>
+                    <input type="text" id="editQua" required>
+                </div>
+                <div class="form-group">
+                    <label for="editQui">Quinta-feira</label>
+                    <input type="text" id="editQui" required>
+                </div>
+                <div class="form-group">
+                    <label for="editSex">Sexta-feira</label>
+                    <input type="text" id="editSex" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-save-profile">Salvar Cardápio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div class="theme-toggle">
+        <button id="themeToggleBtn" class="btn-theme" aria-label="Alternar modo claro/escuro">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha - RAE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="login-container">
+
+        <header class="login-header">
+            <div class="header-content">
+                <h1>RAE</h1>
+                <p>Recuperar acesso</p>
+            </div>
+        </header>
+
+        <main class="login-main">
+
+            <form class="login-form" id="forgotForm">
+
+                <div class="section-header">
+                    <i class="fas fa-key"></i>
+                    <h2>Esqueci minha senha</h2>
+                </div>
+
+                <p style="font-size:14px; color:var(--text-muted); margin-bottom:20px;">
+                    Digite seu e-mail e enviaremos um link mágico para você redefinir sua senha.
+                </p>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="seu@email.com"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="email-error">
+                        Digite um e-mail válido.
+                    </span>
+                </div>
+
+                <button type="submit" class="btn-login" id="submitBtn">
+                    <span class="btn-text">Enviar link</span>
+                    <div class="loader"></div>
+                </button>
+
+                <div id="successMessage" style="display:none; margin-top:20px; text-align:center;">
+                    <i class="fas fa-check-circle" style="color:var(--success-color); font-size:28px;"></i>
+                    <p style="margin-top:10px; font-size:14px;">
+                        Se o e-mail existir, enviamos um link de recuperação ✉️
+                    </p>
+                </div>
+
+                <div class="login-footer">
+                    <p><a href="index.html">← Voltar para o login</a></p>
+                </div>
+
+            </form>
+
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById('forgotForm');
+        const emailInput = document.getElementById('email');
+        const error = document.getElementById('email-error');
+        const btn = document.getElementById('submitBtn');
+        const btnText = btn.querySelector('.btn-text');
+        const loader = btn.querySelector('.loader');
+        const successMessage = document.getElementById('successMessage');
+
+        function validarEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function setLoading(state) {
+            if (state) {
+                btn.classList.add('loading');
+                btnText.style.display = 'none';
+                loader.style.display = 'block';
+            } else {
+                btn.classList.remove('loading');
+                btnText.style.display = 'block';
+                loader.style.display = 'none';
+            }
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+
+            if (!validarEmail(email)) {
+                emailInput.classList.add('input-error');
+                error.style.display = 'block';
+                return;
+            }
+
+            emailInput.classList.remove('input-error');
+            error.style.display = 'none';
+
+            setLoading(true);
+
+            // Simulação de envio
+            setTimeout(() => {
+                setLoading(false);
+                successMessage.style.display = 'block';
+                form.querySelector('.form-group').style.display = 'none';
+            }, 1500);
+        });
+
+        emailInput.addEventListener('input', () => {
+            emailInput.classList.remove('input-error');
+            error.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
